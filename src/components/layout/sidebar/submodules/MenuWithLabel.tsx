@@ -42,7 +42,7 @@ const MenuWithLabel = ({
                 ${
                   open
                     ? "hover:pl-2 dark:hover:bg-sky-300/30 hover:bg-purple-300"
-                    : "dark:hover:text-cyan-300"
+                    : "dark:hover:text-cyan-300 hover:text-indigo-600"
                 }
 
                 ${
@@ -56,7 +56,7 @@ const MenuWithLabel = ({
                     : ""
                 }
                 `}
-              onClick={() => router.push(m.link as string)}
+              onClick={() => router.replace(m.link as string)}
             >
               <IconTooltip id={m.id} label={m.menuLabel} open={open} />
 

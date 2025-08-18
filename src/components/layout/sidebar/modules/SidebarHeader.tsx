@@ -36,11 +36,11 @@ const SideHeader = ({ open }: { open: boolean }) => {
             ${open ? "flex" : "hidden"}
             `}
         >
-          <span className="text-2xl tracking-wide text-blue-600 dark:text-blue-300">
+          <span className="text-2xl font-medium tracking-wide text-purple-600 dark:text-blue-300">
             Name
           </span>
 
-          <span className="text-sm uppercase dark:text-cyan-300 text-cyan-600">
+          <span className="text-sm uppercase text-violet-600/80 dark:text-cyan-300">
             Role
           </span>
         </section>

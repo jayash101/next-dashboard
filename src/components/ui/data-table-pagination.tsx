@@ -1,0 +1,112 @@
+import { Table } from "@tanstack/react-table";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+} from "lucide-react";
+
+import { Button } from "./button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./select";
+
+interface DataTablePaginationProps<TData> {
+  table: Table<TData>;
+}
+
+export function DataTablePagination<TData>({
+  table,
+}: DataTablePaginationProps<TData>) {
+  return (
+    <section className="flex items-center justify-between px-4 py-2 text-white bg-purple-600 rounded-b-sm dark:bg-slate-600">
+      <section className="flex-1 text-sm text-white">
+        {table.getFilteredSelectedRowModel().rows.length} of{" "}
+        {table.getFilteredRowModel().rows.length} row(s) selected.
+      </section>
+
+      <section className="flex items-center space-x-6 lg:space-x-8">
+        <section className="flex items-center space-x-2">
+          <span className="text-sm font-medium">Rows per page</span>
+
+          <Select
+            value={`${table.getState().pagination.pageSize}`}
+            onValueChange={(value) => {
+              table.setPageSize(Number(value));
+            }}
+          >
+            <SelectTrigger className="h-8 w-[6vw]">
+              <SelectValue placeholder={table.getState().pagination.pageSize} />
+            </SelectTrigger>
+
+            <SelectContent side="top">
+              {[10, 20, 25, 30, 40, 50].map((pageSize) => (
+                <SelectItem key={pageSize} value={`${pageSize}`}>
+                  {pageSize}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </section>
+
+        <section className="flex w-[100px] items-center justify-center text-sm font-medium">
+          Page {table.getState().pagination.pageIndex + 1} of{" "}
+          {table.getPageCount()}
+        </section>
+
+        <section className="flex items-center space-x-2">
+          <Button
+            variant="outline"
+            size="icon"
+            className="hidden text-purple-600 bg-white cursor-pointer size-8 lg:flex dark:bg-sky-500 dark:text-white"
+            onClick={() => table.setPageIndex(0)}
+            disabled={!table.getCanPreviousPage()}
+          >
+            <span className="sr-only">Go to first page</span>
+            <ChevronsLeft />
+          </Button>
+
+          <Button
+            variant="outline"
+            size="icon"
+            className="text-purple-600 bg-white cursor-pointer size-8 dark:bg-sky-500 dark:text-white"
+            onClick={() => table.previousPage()}
+            disabled={!table.getCanPreviousPage()}
+          >
+            <span className="sr-only">Go to previous page</span>
+
+            <ChevronLeft />
+          </Button>
+
+          <Button
+            variant="outline"
+            size="icon"
+            className="text-purple-600 bg-white cursor-pointer size-8 dark:bg-sky-500 dark:text-white"
+            onClick={() => table.nextPage()}
+            disabled={!table.getCanNextPage()}
+          >
+            <span className="sr-only">Go to next page</span>
+
+            <ChevronRight />
+          </Button>
+
+          <Button
+            variant="outline"
+            size="icon"
+            className="hidden text-purple-600 bg-white cursor-pointer size-8 lg:flex dark:bg-sky-500 dark:text-white"
+            onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+            disabled={!table.getCanNextPage()}
+          >
+            <span className="sr-only">Go to last page</span>
+
+            <ChevronsRight />
+          </Button>
+        </section>
+      </section>
+    </section>
+  );
+}

@@ -25,13 +25,14 @@ import {
 } from "@/components/ui/tooltip";
 
 import { Home } from "lucide-react";
-import { redirect, usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import SideHeader from "../modules/SidebarHeader";
 
 const AppSidebar = () => {
   const { open } = useSidebar();
 
   const pathname = usePathname();
+  const router = useRouter();
 
   return (
     <Sidebar variant="sidebar" collapsible="icon">
@@ -58,7 +59,7 @@ const AppSidebar = () => {
                         : ""
                     }
                     `}
-                onClick={() => redirect("/")}
+                onClick={() => router.push("/")}
               >
                 <TooltipTrigger asChild>
                   <Home
