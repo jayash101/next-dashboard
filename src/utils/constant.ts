@@ -28,3 +28,12 @@ export const MENU_CHARTS = [
   { id: "line_chart", menuLabel: "Line Chart", link: "/line-chart" },
   { id: "geo_chart", menuLabel: "Geography Chart", link: "/geo-chart" },
 ];
+
+export const PROFILE_FORM = [
+  { id: "firstName", label: "First Name" },
+  { id: "lastName", label: "Last Name" },
+  { id: "email", label: "Email" },
+  { id: "phone", label: "Phone Number" },
+  { id: "permanentAddress", label: "Permanent Address" },
+  { id: "temporaryAddress", label: "Temporary Address" },
+];

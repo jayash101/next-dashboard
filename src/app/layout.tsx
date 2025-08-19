@@ -24,7 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.className} antialiased min-h-screen dark:selection:bg-sky-500 selection:bg-purple-600 selection:text-white`}
+        className={`${inter.className} antialiased min-h-screen dark:selection:bg-sky-500 selection:bg-purple-600 selection:text-white dark:bg-slate-950`}
       >
         <ThemeProvider
           attribute="class"

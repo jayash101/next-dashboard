@@ -59,7 +59,7 @@ export function DataTable<TData, TValue>({
 
   return (
     <section>
-      <section className="flex items-center justify-end py-4">
+      <section className="flex items-center justify-end py-4 min-w-[80vw]">
         <Input
           placeholder="Search..."
           value={globalFilter ?? ""}
@@ -70,7 +70,7 @@ export function DataTable<TData, TValue>({
         />
       </section>
 
-      <section className="overflow-hidden max-w-[70vw] border rounded-t-md">
+      <section className="overflow-hidden min-w-[80vw] max-w-[70vw] border rounded-t-md">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (

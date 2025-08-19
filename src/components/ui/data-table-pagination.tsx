@@ -23,7 +23,7 @@ export function DataTablePagination<TData>({
   table,
 }: DataTablePaginationProps<TData>) {
   return (
-    <section className="flex items-center justify-between px-4 py-2 text-white bg-purple-600 rounded-b-sm dark:bg-slate-600">
+    <section className="flex items-center justify-between px-4 py-2 text-white bg-purple-600 rounded-b-sm dark:bg-slate-600 min-w-[80vw]">
       <section className="flex-1 text-sm text-white">
         {table.getFilteredSelectedRowModel().rows.length} of{" "}
         {table.getFilteredRowModel().rows.length} row(s) selected.

@@ -19,9 +19,9 @@ const MenuPage = () => {
   console.log(menu);
 
   return (
-    <section className="flex flex-col gap-4 px-6 pt-8 pl-8 max-w-5xl">
+    <section className="flex flex-col gap-4 px-6 pt-8 pl-6 max-w-5xl min-w-full">
       <h1 className="text-4xl font-bold uppercase text-violet-500 dark:text-sky-400">
-        {menu.split("-").join(" ")}
+        {menu === "profile-form" ? "Create User" : menu.split("-").join(" ")}
       </h1>
 
       {menu === "manage-team" && <ManageTeam />}
