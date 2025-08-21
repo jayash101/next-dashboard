@@ -9,8 +9,8 @@ import InvoicesBalances from "@/components/dashboard/invoices-balances/InvoicesB
 import ProfileForm from "@/components/dashboard/profile-form/ProfileForm";
 import Calendar from "@/components/dashboard/calendar/Calendar";
 import FaqPage from "@/components/dashboard/faq-page/FaqPage";
-import BarChart from "@/components/dashboard/charts/BarChart";
-import PieChart from "@/components/dashboard/charts/PieChart";
+import BarChart from "@/components/dashboard/charts/bar/BarChart";
+import PieChart from "@/components/dashboard/charts/pie/PieChart";
 import LineChart from "@/components/dashboard/charts/LineChart";
 import GeoChart from "@/components/dashboard/charts/GeoChart";
 

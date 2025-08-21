@@ -1,15 +1,19 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import FullAppCalendar from "@/components/ui/full-calendar";
 import { EventInput } from "@fullcalendar/core/index.js";
-import { Dot, Plus } from "lucide-react";
 import React, { useState } from "react";
+import DisplayEvent from "./modules/DisplayEvent";
+import CalendarActions from "./modules/calendar-actions/CalendarActions";
 
 const Calendar = () => {
   const [events, setEvents] = useState<EventInput[]>([]);
+  const [selected, setSelected] = useState("");
+
+  console.log(selected, "Sss");
 
   const handleDateClick = (dateStr: string) => {
+    setSelected(String(events.length + 1));
     const title = prompt("Enter a new title for your event");
 
     if (title) {
@@ -33,6 +37,7 @@ const Calendar = () => {
     // // convert to inclusive end date
     // const endInclusive = new Date(endDate);
     // endInclusive.setDate(endInclusive.getDate() - 1);
+    setSelected(String(events.length + 1));
 
     const title = prompt("Enter event title for selected range");
 
@@ -61,6 +66,8 @@ const Calendar = () => {
           : event
       )
     );
+
+    setSelected(id);
   };
 
   const handleEventResize = (id: string, startStr: string, endStr: string) => {
@@ -79,43 +86,10 @@ const Calendar = () => {
 
   return (
     <section className="text-sm flex flex-col gap-8">
-      <Button className="flex gap-2 items-center w-fit" variant="secondary">
-        <Plus className="w-4 h-4" />
-        Add Event
-      </Button>
+      <CalendarActions />
 
       <section className="flex gap-4">
-        <section className="h-full bg-purple-600 dark:bg-slate-700 min-h-[60vh] w-60 p-4 px-6 flex flex-col gap-4">
-          <h1 className="text-xl uppercase text-white font-medium mt-8">
-            Events
-          </h1>
-
-          {events && events.length > 0 ? (
-            events.map((event) => (
-              <div
-                key={event.id}
-                className="p-4 rounded bg-sky-600 flex flex-col gap-1 text-white"
-              >
-                <h3 className="flex items-center font-semibold text-sky-200">
-                  <Dot className="w-6 h-6" />
-                  {event.title}
-                </h3>
-
-                <span className="ml-2 text-xs">
-                  {event.start === event.end
-                    ? (event.start as string)
-                    : `${event.start} - ${(() => {
-                        const d = new Date(event.end as string);
-                        d.setDate(d.getDate() - 1); // ✅ make inclusive
-                        return d.toISOString().split("T")[0];
-                      })()}`}
-                </span>
-              </div>
-            ))
-          ) : (
-            <p className="text-white">No events to display</p>
-          )}
-        </section>
+        <DisplayEvent events={events} />
 
         <section className="w-full max-h-[70vh] overflow-auto ">
           <FullAppCalendar
